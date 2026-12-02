@@ -213,8 +213,8 @@
       <a class="sub" href="#d7-limits">Limits</a>
       <a class="sub" href="#d7-notes">Notes</a>
       <a href="#d8">Prototype v2 (D8)</a>
-      <a class="sub" href="#d8-fixes">High fixes</a>
-      <a class="sub" href="#d8-own">My testing</a>
+      <a class="sub" href="#d8-fixes">Fixes</a>
+      <a class="sub" href="#d8-own">Testing again</a>
       <a class="sub" href="#d8-look">New look</a>
       <a class="sub" href="#d8-not">Not done yet</a>
     </nav>
@@ -978,63 +978,51 @@
         <h2>Fixing what came up in testing</h2>
         <p class="doc-sub">Posted Dec 2, 2026</p>
 
-        <p class="lede measure" style="color:var(--ink);">This is the second version of the app. I fixed the six High problems from D7, then I tested it a lot myself and kept fixing what felt off. I also changed how the app looks.</p>
+        <p class="lede measure" style="color:var(--ink);">This is the second version of the app. I fixed the six biggest problems from D7, tested it again, and gave it a cleaner look.</p>
 
         <div class="stats">
-          <div class="stat"><b>6 of 6</b><span>High fixes from D7 done</span></div>
-          <div class="stat"><b>5</b><span>new goals I tested the AI with</span></div>
-          <div class="stat"><b>5</b><span>more problems found and fixed after that</span></div>
+          <div class="stat"><b>6 of 6</b><span>high priority fixes from D7 done</span></div>
+          <div class="stat"><b>5</b><span>new goals tested</span></div>
         </div>
 
-        <p class="measure">Live app: <a class="ref" href="https://next-step-app-brown.vercel.app">next-step-app-brown.vercel.app</a> · Code: <a class="ref" href="https://github.com/jellydeveloper/next-step-app">github.com/jellydeveloper/next-step-app</a></p>
+        <p class="measure">Live app: <a class="ref" href="https://next-step-app-brown.vercel.app">next-step-app-brown.vercel.app</a></p>
 
-        <h3 id="d8-fixes">1. The High fixes from D7</h3>
-        <p class="measure">These are the six High ones from the <a class="ref" href="#d7-fixes">D7 fix list</a>. Some of them are changes to the screens, and some are rules I added to what the app tells the AI. For the AI ones I couldn't just look at the screen, so I had Claude Code send the app's AI the same kind of request a tester had, and I read what came back.</p>
+        <h3 id="d8-fixes">1. The six fixes</h3>
         <div class="wrap-table">
           <table class="resp">
             <thead>
-              <tr><th>#</th><th>What I changed</th><th>How I checked it</th></tr>
+              <tr><th>#</th><th>Problem in D7</th><th>What I changed</th></tr>
             </thead>
             <tbody>
-              <tr><td>1</td><td>"Try this instead" now swaps the easier step in where the old one was, so the plan doesn't get two of the same step.</td><td>Went through I'm stuck and Try this instead. The plan had the same number of steps before and after.</td></tr>
-              <tr><td>2</td><td>Whatever step Today lands on (after Done, Do it now anyway, Try this instead, or Start this) gets fit to the time and energy that's picked. The step also can't be longer than the time you picked.</td><td>Picked 15 min, then tapped Do it now anyway. The next step came back fit to 15 min. This is what happened to P7 in D7 ("I said 15 minutes?").</td></tr>
-              <tr><td>3</td><td>"I'm stuck" gives the next thing to do. If it's a simple action it says exactly what to do. If it's about understanding something, it points to what to reread or who to ask, and doesn't solve it.</td><td>Sent a calc problem like P7's. It said to reread the limit comparison section in the textbook and one worked example, and didn't solve it. For a CORS error like P1's, it gave the exact command to start a local server.</td></tr>
-              <tr><td>4</td><td>Low energy keeps the same task and doesn't swap in organizing or prep work. I also added a rule that the AI only uses details the person actually gave (this was #10, the "red canvas" one).</td><td>A tutorial step stayed the same tutorial instead of sorting tutorials like P6 got. An About me step stayed About me, and it didn't make up "old bios" like P2 got.</td></tr>
-              <tr><td>5</td><td>Took the "0 of N steps done" count and the progress bar off the Plan page.</td><td>Checked the Plan page.</td></tr>
-              <tr><td>6</td><td>Today, Settings, and setup now say the check-in comes from the calendar event, so you only get one if you add the step to your calendar.</td><td>Checked all three places.</td></tr>
+              <tr><td>1</td><td>"Try this instead" added a new step next to the old one, so the plan filled up with copies (P1, P6, P7).</td><td>The new step now replaces the old one.</td></tr>
+              <tr><td>2</td><td>Some steps didn't match the time people picked. P7 picked 15 minutes and got a 40 minute step.</td><td>Every step on Today now fits the time and energy you picked.</td></tr>
+              <tr><td>3</td><td>"I'm stuck" solved P7's math problem for them.</td><td>It now tells you what to do next, like which part of your textbook to reread or who to ask. It doesn't solve the problem.</td></tr>
+              <tr><td>4</td><td>Low energy sometimes gave a different task, like sorting tutorials instead of doing one (P2, P6).</td><td>Low energy keeps the same task.</td></tr>
+              <tr><td>5</td><td>"0 of 5 steps done" on the Plan page made it feel like a to-do list again (P6).</td><td>I took the count off.</td></tr>
+              <tr><td>6</td><td>People didn't know where the check-in comes from (P2, P6).</td><td>The app now says the check-in is the calendar reminder, so you only get one if you add the step to your calendar.</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="measure"><strong>One change from the fix list.</strong> Fix #1 also said "Start this" on Welcome back should replace the step. When I tried it, the short way back in step wrote over the real step, so the real step was just gone. So I changed it. Now the short step shows first, and after you tap Done on it, the step you were on comes back. The plan still doesn't get duplicates, which was the point of #1.</p>
+        <p class="measure">One thing I did a little differently. On Welcome back, replacing the step meant the real step was gone. So now the short "way back in" step shows first, and the real step comes back after you finish it.</p>
 
-        <h3 id="d8-own">2. What I found testing it myself</h3>
-        <p class="measure">After the fixes I tried the live app myself, and the first thing I found was about time and energy.</p>
-        <p class="measure"><strong>Time and energy.</strong> My step was a 10 minute workout. I picked 30 min and Low, and it came back as "5 min, 2 min break, 3 min." That's weird for a 10 minute workout. The reason was a rule I had that splits a step into parts whenever you pick 30 min or more, even if the work itself is short. I changed it so it only splits when the work really takes 25 minutes or more. Then I noticed a second thing. With 30 min and Low it gave me a 5 minute workout. If I said I have 30 minutes, I think I should use most of it. The problem was how I wrote fix #4. I said low energy should make the task "smaller," and the AI took that as shorter. So now time decides how much, and energy decides how hard. Low energy means an easier version, like a slower pace or a rough draft, not less time. Now the same case gives the workout twice at an easy pace with a short break, about 25 minutes. If a task really is short, like sending one email, it stays short and Today says "This takes about 15 min, so you'll have time to spare."</p>
-        <p class="measure"><strong>Five different goals.</strong> Since I had only tried the workout and the D7 goals, I had Claude Code run five new goals through the app's AI that are pretty different from each other: learning a song on guitar, a 10 page history paper, applying to internships, Spanish for a trip, and cleaning out a closet. For each one it went through the first steps, picking a time and energy, I'm stuck, and coming back after a few days, and I read all of it. Most of it was fine. I'm stuck didn't do the work for anyone, for the history paper it said to write down one question about the topic instead of giving a thesis. For the closet, the steps are organizing, but that's the actual goal there, so the no organizing rule didn't get in the way. I found three problems:</p>
-        <ul class="measure">
-          <li>Spanish with 1 hour turned a short self-introduction into 50 minutes of saying the same intro over and over. Now it has to add more of the real work instead of repeating one small thing. It still feels a bit long to me, I'll talk about that below.</li>
-          <li>A 27 minute guitar step said it was done after 20 chord switches, which takes like 2 minutes. Now "Done when" has to match how long the step is.</li>
-          <li>One Spanish step said "from yesterday's introduction." The app doesn't know when you'll do a step, so I told it not to use words like yesterday or tomorrow.</li>
-        </ul>
+        <h3 id="d8-own">2. Testing it again</h3>
+        <p class="measure"><strong>Time and energy.</strong> I picked 30 minutes and low energy for a 10 minute workout, and the app gave me a 5 minute step. If I say I have 30 minutes, I should be able to use them. So I changed the rule. Time decides how long the step is, and energy decides how hard it is. Now the same case gives about 25 minutes of easy workout. If a task is really short, like sending one email, the app just says you'll have time to spare.</p>
+        <p class="measure"><strong>New goals.</strong> I also tried five goals that are very different from each other: guitar, a history paper, internship applications, Spanish, and cleaning a closet. Most of the steps were good, and "I'm stuck" didn't do the work for anyone. The main problem was that with a lot of time, the AI sometimes repeated the same small thing, like practicing the same Spanish introduction for 50 minutes. I changed it so it adds more real work instead.</p>
 
-        <h3 id="d8-look">3. How it looks now</h3>
-        <p class="measure">I also wanted the app to look more like a real phone app. I looked at planner apps a lot of people use on the App Store, mainly Structured and Tiimo, since they're popular with people who have trouble starting tasks. I didn't copy them, but I used some of the same patterns. Time and energy are now the gray toggle bars iPhone apps use. Today's step is one big rounded card, and its color changes with the energy you pick (blue gray for low, green for okay, light yellow for good). The font is the phone's own font now, and the question at the top is smaller so the step gets more of the screen.</p>
+        <h3 id="d8-look">3. New look</h3>
+        <p class="measure">I made the app look more like planner apps a lot of people already use, like Structured and Tiimo. Time and energy are now simple toggle bars, and today's step is one big card that changes color with your energy. AI suggestions have a yellow underline.</p>
         <div class="pair">
-          <figure><img src="screens/d8-today-v1.png?v=1" width="780" height="1688" alt="Today before: green pill buttons for time and energy, uppercase labels, white step card with a green border and a sparkle tag." loading="lazy"><figcaption>Before (what people used in D7)</figcaption></figure>
-          <figure><img src="screens/d8-today-v2.png?v=1" width="780" height="1688" alt="Today now: gray toggle bars for time and energy, sentence case labels, blue gray step card for low energy with a clock icon and a yellow underlined AI tag." loading="lazy"><figcaption>Now (v2)</figcaption></figure>
+          <figure><img src="screens/d8-today-v1.png?v=1" width="780" height="1688" alt="Today before: green pill buttons for time and energy, uppercase labels, white step card with a green border." loading="lazy"><figcaption>Before (D7)</figcaption></figure>
+          <figure><img src="screens/d8-today-v2.png?v=1" width="780" height="1688" alt="Today now: gray toggle bars for time and energy, a blue gray step card for low energy with a clock icon and a yellow underlined AI tag." loading="lazy"><figcaption>Now</figcaption></figure>
         </div>
-        <p class="measure">Both are the same step with 15 min and Low picked. The new one also shows the "time to spare" line from part 2.</p>
-        <p class="measure">I also used a design checklist called unslop to go through the screens. It's about things that make a screen look AI made. Because of that I changed the labels like "YOUR NEXT STEP" to normal sentence case, and took the sparkle icon off the AI tags. AI suggestions now have a yellow underline instead. I also made sure each screen only has one colored card, because Welcome back had two green boxes next to each other and it wasn't clear which one to look at. The I'm stuck screen had three big buttons, so I made "Ask a different way" a text link.</p>
-        <p class="measure">Nothing about what the screens do changed in this part. It's the same steps and the same buttons in the same order.</p>
 
-        <h3 id="d8-not">4. What I didn't do yet</h3>
+        <h3 id="d8-not">4. Not done yet</h3>
         <ul class="measure">
-          <li>The Medium and Low fixes from D7 are mostly not done, except #10. That's #7 (first step is never a choice), #8 (calendar at "now"), #9 (rename Re-plan my week), #11 (due dates), and #12 to #14.</li>
-          <li>Spanish with 1 hour is still a bit long for a step that started as 5 minutes. The app doesn't pull in the next step on purpose, so a small step with a lot of time can only grow so much. Done already leads to "Do it now anyway" for the next step, so this might be okay, but I'm not sure yet.</li>
-          <li>The syllabus says this round should have a lighter second usability check. I haven't had other people try v2 yet, so everything in parts 1 and 2 is from my own testing and the AI requests above.</li>
+          <li>The smaller fixes from D7 (#7 to #14), except #10, which stops the AI from making up details.</li>
+          <li>Other people haven't tried this version yet.</li>
         </ul>
 
-        <p class="measure" style="margin-top:28px;"><strong>AI use.</strong> I used Claude Code to make the changes and to run the test requests in parts 1 and 2, and the app's steps come from the Claude API. I found the time and energy problem myself on the live app, picked the reference apps, read the test results, and decided what to change.</p>
+        <p class="measure" style="margin-top:28px;"><strong>AI use.</strong> I used Claude Code to make the changes and to run the AI tests, and the app's steps come from the Claude API. I found the time and energy problem myself, read all the test results, and decided what to change.</p>
       </section>
 
     </div>
