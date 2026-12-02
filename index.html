@@ -128,6 +128,9 @@
   .screens{ display:flex; flex-direction:column; }
   .scr{ display:grid; grid-template-columns:200px 1fr; gap:28px; align-items:start; padding:24px 0; border-bottom:1px solid var(--line); scroll-margin-top:24px; }
   .scr img{ display:block; width:100%; height:auto; }
+  .pair{ display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:520px; margin:20px 0 8px; }
+  .pair figure{ margin:0; } .pair img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:14px; }
+  .pair figcaption{ font-size:13.5px; color:var(--ink-faint); margin-top:8px; }
   .scr .src{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--ink-faint); margin:0; }
 
   /* ---- D7 raw notes (collapsed) ---- */
@@ -1015,7 +1018,12 @@
         </ul>
 
         <h3 id="d8-look">3. How it looks now</h3>
-        <p class="measure">I also wanted the app to look more like a real phone app. I looked at planner apps a lot of people use on the App Store, mainly Structured and Tiimo, since they're popular with people who have trouble starting tasks. I didn't copy them, but I used some of the same patterns. Time and energy are now the gray toggle bars iPhone apps use. Today's step is one big rounded card, and its color changes with the energy you pick (blue gray for low, green for okay, light yellow for good). The font is the phone's own font now. The question at the top is smaller, so Done, I'm stuck, and Not today fit on the screen without scrolling. Before, you had to scroll to get to them.</p>
+        <p class="measure">I also wanted the app to look more like a real phone app. I looked at planner apps a lot of people use on the App Store, mainly Structured and Tiimo, since they're popular with people who have trouble starting tasks. I didn't copy them, but I used some of the same patterns. Time and energy are now the gray toggle bars iPhone apps use. Today's step is one big rounded card, and its color changes with the energy you pick (blue gray for low, green for okay, light yellow for good). The font is the phone's own font now, and the question at the top is smaller so the step gets more of the screen.</p>
+        <div class="pair">
+          <figure><img src="screens/d8-today-v1.png?v=1" width="780" height="1688" alt="Today before: green pill buttons for time and energy, uppercase labels, white step card with a green border and a sparkle tag." loading="lazy"><figcaption>Before (what people used in D7)</figcaption></figure>
+          <figure><img src="screens/d8-today-v2.png?v=1" width="780" height="1688" alt="Today now: gray toggle bars for time and energy, sentence case labels, blue gray step card for low energy with a clock icon and a yellow underlined AI tag." loading="lazy"><figcaption>Now (v2)</figcaption></figure>
+        </div>
+        <p class="measure">Both are the same step with 15 min and Low picked. The new one also shows the "time to spare" line from part 2.</p>
         <p class="measure">I also used a design checklist called unslop to go through the screens. It's about things that make a screen look AI made. Because of that I changed the labels like "YOUR NEXT STEP" to normal sentence case, and took the sparkle icon off the AI tags. AI suggestions now have a yellow underline instead. I also made sure each screen only has one colored card, because Welcome back had two green boxes next to each other and it wasn't clear which one to look at. The I'm stuck screen had three big buttons, so I made "Ask a different way" a text link.</p>
         <p class="measure">Nothing about what the screens do changed in this part. It's the same steps and the same buttons in the same order.</p>
 
