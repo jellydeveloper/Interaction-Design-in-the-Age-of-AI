@@ -131,6 +131,9 @@
   .pair{ display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:520px; margin:20px 0 8px; }
   .pair figure{ margin:0; } .pair img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:14px; }
   .pair figcaption{ font-size:13.5px; color:var(--ink-faint); margin-top:8px; }
+  .pair img[src*="d8f-"]{ border:0; border-radius:0; }
+  .phones .scr{ grid-template-columns:220px 1fr; align-items:center; }
+  @media (max-width:640px){ .phones .scr{ grid-template-columns:130px 1fr; } }
   .gallery{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; max-width:720px; margin:16px 0 8px; }
   .gallery figure{ margin:0; } .gallery img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:14px; }
   .gallery figcaption{ font-size:13.5px; color:var(--ink-faint); margin-top:8px; }
@@ -220,6 +223,7 @@
       <a class="sub" href="#d8-fixes">Iteration log</a>
       <a class="sub" href="#d8-own">Testing again</a>
       <a class="sub" href="#d8-look">New look</a>
+      <a class="sub" href="#d8-flow">How it works</a>
     </nav>
 
     <div class="content">
@@ -1036,25 +1040,50 @@
         </ul>
         <p class="measure">I didn't add Tiimo's streaks and trophies. Nothing in this app should make you feel behind, which was a rule from D5.</p>
         <div class="pair">
-          <figure><img src="screens/d8-v1-today.png?v=1" width="780" height="1688" alt="Today before: green pill buttons for time and energy, uppercase labels, white step card with a green border." loading="lazy"><figcaption>Today, before</figcaption></figure>
-          <figure><img src="screens/d8-v2-today.png?v=2" width="780" height="1688" alt="Today now: a peach card with a pencil icon for a writing step, its three timed parts as a checklist, and a Start button." loading="lazy"><figcaption>Today, now</figcaption></figure>
-          <figure><img src="screens/d8-v1-plan.png?v=1" width="780" height="1688" alt="Plan before: a '1 of 4 steps done' count above a plain list." loading="lazy"><figcaption>Plan, before (with the count)</figcaption></figure>
-          <figure><img src="screens/d8-v2-plan.png?v=2" width="780" height="1688" alt="Plan now: a timeline of colored icon tiles, no count." loading="lazy"><figcaption>Plan, now</figcaption></figure>
+          <figure><img src="screens/d8f-v1-today.png?v=1" width="880" height="1824" alt="Today before, on an iPhone: green pill buttons for time and energy, uppercase labels, white step card with a green border." loading="lazy"><figcaption>Today, before</figcaption></figure>
+          <figure><img src="screens/d8f-v2-today.png?v=1" width="880" height="1824" alt="Today now, on an iPhone: a peach card with a pencil icon for a writing step, its timed parts as a checklist, and a Start button." loading="lazy"><figcaption>Today, now</figcaption></figure>
+          <figure><img src="screens/d8f-v1-plan.png?v=1" width="880" height="1824" alt="Plan before, on an iPhone: a '1 of 4 steps done' count above a plain list." loading="lazy"><figcaption>Plan, before (with the count)</figcaption></figure>
+          <figure><img src="screens/d8f-v2-plan.png?v=1" width="880" height="1824" alt="Plan now, on an iPhone: a timeline of colored icon tiles, no count, and a paused goal below." loading="lazy"><figcaption>Plan, now</figcaption></figure>
         </div>
 
-        <h4 class="scr-group">Every screen in v2</h4>
-        <p class="measure">The step text in these is real AI output for the goal "Finish my portfolio website."</p>
-        <div class="gallery">
-          <figure><img src="screens/d8-v2-setup1.png?v=2" width="780" height="1688" alt="Add a goal: goal, where you are with it, and usual time." loading="lazy"><figcaption>1. Add a goal</figcaption></figure>
-          <figure><img src="screens/d8-v2-setup2.png?v=2" width="780" height="1688" alt="Suggested first steps with icons, each with Keep, Edit, Skip." loading="lazy"><figcaption>2. Pick your first steps</figcaption></figure>
-          <figure><img src="screens/d8-v2-setup3.png?v=2" width="780" height="1688" alt="Check-in: once a day at a time you pick, or only when you open the app." loading="lazy"><figcaption>3. Check-in</figcaption></figure>
-          <figure><img src="screens/d8-v2-today.png?v=2" width="780" height="1688" alt="Today with 1 hr and okay energy picked, showing the step's checklist." loading="lazy"><figcaption>4. Today</figcaption></figure>
-          <figure><img src="screens/d8-v2-focus.png?v=1" width="780" height="1688" alt="Focus: a timer ring at 31:59 of 50 min, the step, and its checklist with the first part ticked." loading="lazy"><figcaption>5. Focus (after Start)</figcaption></figure>
-          <figure><img src="screens/d8-v2-stuck.png?v=2" width="780" height="1688" alt="I'm stuck: a note box and a smaller step." loading="lazy"><figcaption>6. I'm stuck</figcaption></figure>
-          <figure><img src="screens/d8-v2-nottoday.png?v=2" width="780" height="1688" alt="Not today: move to tomorrow or pick a day, with an optional reason." loading="lazy"><figcaption>7. Not today</figcaption></figure>
-          <figure><img src="screens/d8-v2-welcome.png?v=2" width="780" height="1688" alt="Welcome back: where you left off, your note, and a 5 minute way back in." loading="lazy"><figcaption>8. Welcome back</figcaption></figure>
-          <figure><img src="screens/d8-v2-plan.png?v=2" width="780" height="1688" alt="Plan: a timeline of the steps with icons." loading="lazy"><figcaption>9. Plan</figcaption></figure>
-          <figure><img src="screens/d8-v2-settings.png?v=2" width="780" height="1688" alt="Settings: check-in time and how the app works." loading="lazy"><figcaption>10. Settings</figcaption></figure>
+        <h3 id="d8-flow">4. How the app works</h3>
+        <p class="measure">You set up one goal in three short screens. After that, the app opens on Today, which shows just one step. You pick how much time and energy you have, and the step changes to fit. Tap Start to work on it with a timer, then Done. If you're stuck or can't do it today, there's a button for each. If you've been away for a few days, the app opens on Welcome back instead. Plan shows all your steps, and it's also where you add another goal or switch between goals.</p>
+        <p class="measure"><strong>Main flow:</strong> Add a goal → Pick your first steps → Check-in → Today → Start → Done</p>
+        <p class="measure">The step text in these screens is real AI output for the goal "Finish my portfolio website."</p>
+        <div class="screens phones">
+          <div class="scr"><img src="screens/d8f-v2-setup1.png?v=1" width="880" height="1824" alt="Add a goal screen on an iPhone." loading="lazy">
+            <div><h4>1 · Add a goal</h4>
+              <p class="measure">Type your goal and where you are with it, and pick how much time you usually have. Then the AI suggests your first steps.</p></div></div>
+          <div class="scr"><img src="screens/d8f-v2-setup2.png?v=1" width="880" height="1824" alt="Pick your first steps screen on an iPhone." loading="lazy">
+            <div><h4>2 · Pick your first steps</h4>
+              <p class="measure">Keep, edit, or skip each suggested step, or add your own. Nothing goes in your plan unless you keep it.</p></div></div>
+          <div class="scr"><img src="screens/d8f-v2-setup3.png?v=1" width="880" height="1824" alt="Check-in screen on an iPhone." loading="lazy">
+            <div><h4>3 · Check-in</h4>
+              <p class="measure">Choose one reminder a day at a time you pick, or no reminders. The reminder comes from the calendar event you add from Today.</p></div></div>
+          <div class="scr"><img src="screens/d8f-v2-today.png?v=1" width="880" height="1824" alt="Today screen on an iPhone." loading="lazy">
+            <div><h4>4 · Today</h4>
+              <p class="measure">Pick your time and energy, and the step is rewritten to fit. If it has parts, they show as a checklist. Tap Start to begin, or Done, I'm stuck, or Not today. You can also add the step to Google Calendar.</p></div></div>
+          <div class="scr"><img src="screens/d8f-v2-focus.png?v=1" width="880" height="1824" alt="Focus screen with a timer ring on an iPhone." loading="lazy">
+            <div><h4>5 · Focus</h4>
+              <p class="measure">A timer ring counts down while you work, and you tick off the parts as you go. You can pause, add 5 minutes, or tap Done. If time runs out, it just says time's up.</p></div></div>
+          <div class="scr"><img src="screens/d8f-v2-stuck.png?v=1" width="880" height="1824" alt="I'm stuck screen on an iPhone." loading="lazy">
+            <div><h4>6 · I'm stuck</h4>
+              <p class="measure">Write a few words about where you got stuck. The app suggests a smaller step that gets around it, without doing the work for you. Try it, ask for a different one, or save your note and stop for today.</p></div></div>
+          <div class="scr"><img src="screens/d8f-v2-nottoday.png?v=1" width="880" height="1824" alt="Not today screen on an iPhone." loading="lazy">
+            <div><h4>7 · Not today</h4>
+              <p class="measure">Move the step to tomorrow or pick a day. The rest of the plan moves with it, and nothing gets marked late.</p></div></div>
+          <div class="scr"><img src="screens/d8f-v2-welcome.png?v=1" width="880" height="1824" alt="Welcome back screen on an iPhone." loading="lazy">
+            <div><h4>8 · Welcome back</h4>
+              <p class="measure">After 2 or more days away, the app shows where you left off, your last note, and a short way back in.</p></div></div>
+          <div class="scr"><img src="screens/d8f-v2-plan.png?v=1" width="880" height="1824" alt="Plan screen on an iPhone, with a paused goal and a Switch button." loading="lazy">
+            <div><h4>9 · Plan</h4>
+              <p class="measure">See all your steps as a timeline. Tap a step to edit it, tap its icon to mark it done, add your own, or ask the AI for more. Your other goals wait under Paused goals, and you can switch to one anytime.</p></div></div>
+          <div class="scr"><img src="screens/d8f-v2-addgoal.png?v=1" width="880" height="1824" alt="Add another goal screen on an iPhone." loading="lazy">
+            <div><h4>10 · Add another goal</h4>
+              <p class="measure">You can have more than one goal. Adding a new one pauses the current one instead of deleting it, so Today still only shows one thing at a time.</p></div></div>
+          <div class="scr"><img src="screens/d8f-v2-settings.png?v=1" width="880" height="1824" alt="Settings screen on an iPhone." loading="lazy">
+            <div><h4>11 · Settings</h4>
+              <p class="measure">Change the check-in time, and read a short explanation of how the app works.</p></div></div>
         </div>
 
         <p class="measure" style="margin-top:28px;"><strong>AI use.</strong> I used Claude Code to make the changes and to run the AI tests, and the app's steps come from the Claude API. I found the time and energy problem myself, read all the test results, and decided what to change.</p>
