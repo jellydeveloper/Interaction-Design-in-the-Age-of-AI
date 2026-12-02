@@ -131,6 +131,10 @@
   .pair{ display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:520px; margin:20px 0 8px; }
   .pair figure{ margin:0; } .pair img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:14px; }
   .pair figcaption{ font-size:13.5px; color:var(--ink-faint); margin-top:8px; }
+  .gallery{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; max-width:720px; margin:16px 0 8px; }
+  .gallery figure{ margin:0; } .gallery img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:14px; }
+  .gallery figcaption{ font-size:13.5px; color:var(--ink-faint); margin-top:8px; }
+  @media (max-width:640px){ .gallery{ grid-template-columns:repeat(2,1fr); } }
   .scr .src{ font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--ink-faint); margin:0; }
 
   /* ---- D7 raw notes (collapsed) ---- */
@@ -213,7 +217,7 @@
       <a class="sub" href="#d7-limits">Limits</a>
       <a class="sub" href="#d7-notes">Notes</a>
       <a href="#d8">Prototype v2 (D8)</a>
-      <a class="sub" href="#d8-fixes">Fixes</a>
+      <a class="sub" href="#d8-fixes">Iteration log</a>
       <a class="sub" href="#d8-own">Testing again</a>
       <a class="sub" href="#d8-look">New look</a>
     </nav>
@@ -977,42 +981,71 @@
         <h2>Fixing what came up in testing</h2>
         <p class="doc-sub">Posted Dec 2, 2026</p>
 
-        <p class="lede measure" style="color:var(--ink);">This is the second version of the app. I fixed the six biggest problems from D7, tested it again, and gave it a cleaner look.</p>
+        <p class="lede measure" style="color:var(--ink);">This is the second version of the app. I fixed the six biggest problems from D7, tested it again, and made it look and feel like a real phone app.</p>
 
         <div class="stats">
           <div class="stat"><b>6 of 6</b><span>high priority fixes from D7 done</span></div>
           <div class="stat"><b>5</b><span>new goals tested</span></div>
         </div>
 
-        <p class="measure">Live app: <a class="ref" href="https://next-step-app-brown.vercel.app">next-step-app-brown.vercel.app</a></p>
+        <p class="measure">Live app: <a class="ref" href="https://next-step-app-brown.vercel.app">next-step-app-brown.vercel.app</a>. On a laptop it shows inside a phone frame. On a phone it opens full screen, and you can add it to your home screen like an app.</p>
 
-        <h3 id="d8-fixes">1. The six fixes</h3>
+        <h3 id="d8-fixes">1. Iteration log</h3>
         <div class="wrap-table">
           <table class="resp">
             <thead>
-              <tr><th>#</th><th>Problem in D7</th><th>What I changed</th></tr>
+              <tr><th>#</th><th>Problem in D7</th><th>What I changed</th><th>Why</th></tr>
             </thead>
             <tbody>
-              <tr><td>1</td><td>"Try this instead" added a new step next to the old one, so the plan filled up with copies (P1, P6, P7).</td><td>The new step now replaces the old one.</td></tr>
-              <tr><td>2</td><td>Some steps didn't match the time people picked. P7 picked 15 minutes and got a 40 minute step.</td><td>Every step on Today now fits the time and energy you picked.</td></tr>
-              <tr><td>3</td><td>"I'm stuck" solved P7's math problem for them.</td><td>It now tells you what to do next, like which part of your textbook to reread or who to ask. It doesn't solve the problem.</td></tr>
-              <tr><td>4</td><td>Low energy sometimes gave a different task, like sorting tutorials instead of doing one (P2, P6).</td><td>Low energy keeps the same task.</td></tr>
-              <tr><td>5</td><td>"0 of 5 steps done" on the Plan page made it feel like a to-do list again (P6).</td><td>I took the count off.</td></tr>
-              <tr><td>6</td><td>People didn't know where the check-in comes from (P2, P6).</td><td>The app now says the check-in is the calendar reminder, so you only get one if you add the step to your calendar.</td></tr>
+              <tr><td>1</td><td>"Try this instead" added a new step next to the old one, so the plan filled up with copies (P1, P6, P7).</td><td>The new step now replaces the old one.</td><td>P1 ended up asking "Which one is the real one?" A pile of copies is the to-do list problem again.</td></tr>
+              <tr><td>2</td><td>Some steps didn't match the time people picked. P7 picked 15 minutes and got a 40 minute step.</td><td>Every step on Today now fits the time and energy you picked.</td><td>If the step ignores your time, picking a time doesn't mean anything. P7: "I said 15 minutes?"</td></tr>
+              <tr><td>3</td><td>"I'm stuck" solved P7's math problem for them.</td><td>It now tells you what to do next, like which part of your textbook to reread or who to ask. It doesn't solve the problem.</td><td>The app is for planning, not doing the work. Solving it skipped what P7 needed to learn.</td></tr>
+              <tr><td>4</td><td>Low energy sometimes gave a different task, like sorting tutorials instead of doing one (P2, P6).</td><td>Low energy keeps the same task.</td><td>Organizing is what P6 does instead of the real work (<a class="ref" href="#p6-q2p">P6, Q2 probe</a>).</td></tr>
+              <tr><td>5</td><td>"0 of 5 steps done" on the Plan page made it feel like a to-do list again (P6).</td><td>I took the count off.</td><td>A list like this is why P6 quit their planner (<a class="ref" href="#p6-q4f2">P6, Q4</a>).</td></tr>
+              <tr><td>6</td><td>People didn't know where the check-in comes from (P2, P6).</td><td>The app now says the check-in is the calendar reminder, so you only get one if you add the step to your calendar.</td><td>P6 thought it would just show up on its own.</td></tr>
             </tbody>
           </table>
         </div>
         <p class="measure">One thing I did a little differently. On Welcome back, replacing the step meant the real step was gone. So now the short "way back in" step shows first, and the real step comes back after you finish it.</p>
 
         <h3 id="d8-own">2. Testing it again</h3>
-        <p class="measure"><strong>Time and energy.</strong> I picked 30 minutes and low energy for a 10 minute workout, and the app gave me a 5 minute step. If I say I have 30 minutes, I should be able to use them. So I changed the rule. Time decides how long the step is, and energy decides how hard it is. Now the same case gives about 25 minutes of easy workout. If a task is really short, like sending one email, the app just says you'll have time to spare.</p>
-        <p class="measure"><strong>New goals.</strong> I also tried five goals that are very different from each other: guitar, a history paper, internship applications, Spanish, and cleaning a closet. Most of the steps were good, and "I'm stuck" didn't do the work for anyone. The main problem was that with a lot of time, the AI sometimes repeated the same small thing, like practicing the same Spanish introduction for 50 minutes. I changed it so it adds more real work instead.</p>
+        <p class="measure"><strong>Time and energy.</strong> I picked 30 minutes and low energy for a 10 minute workout, and the app gave me a 5 minute step. If I say I have 30 minutes, I should be able to use them. So I changed the rule. Time decides how long the step is, and energy decides how hard it is. If a task is really short, like sending one email, the app just says you'll have time to spare.</p>
+        <p class="measure"><strong>New goals.</strong> I also tried five goals that are very different from each other: guitar, a history paper, internship applications, Spanish, and cleaning a closet. Most of the steps were good, and "I'm stuck" didn't do the work for anyone. The main problem was that with a lot of time, the AI sometimes repeated the same small thing. I changed it so it adds more real work instead.</p>
+        <p class="measure">Here's what the AI said before and after the changes:</p>
+        <div class="wrap-table">
+          <table class="resp">
+            <thead>
+              <tr><th>Case</th><th>Before</th><th>Now</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Stuck on a calc problem, like P7</td><td>Solved the whole problem</td><td>"Reread the limit comparison test section in your textbook"</td></tr>
+              <tr><td>10 minute workout, 30 min, low energy</td><td>"5 min ... 2 min: break ... 3 min", and later only a 5 minute step</td><td>"Follow a 10-minute bodyweight video at an easy pace, twice" (about 25 min)</td></tr>
+              <tr><td>Spanish self-introduction, 1 hour</td><td>Practice the same introduction for 50 minutes</td><td>Practice it, "add a line or two about why you're traveling," then try it with an imaginary person</td></tr>
+            </tbody>
+          </table>
+        </div>
 
         <h3 id="d8-look">3. New look</h3>
-        <p class="measure">I made the app look more like planner apps a lot of people already use, like Structured and Tiimo. Time and energy are now simple toggle bars, and today's step is one big card that changes color with your energy. AI suggestions have a yellow underline.</p>
+        <p class="measure">I made the app look more like planner apps a lot of people already use, like Structured and Tiimo. Time and energy are now simple toggle bars, and today's step is one big card that changes color with your energy. AI suggestions have a yellow underline. The buttons at the bottom stay on screen, so you never have to scroll to find Done.</p>
         <div class="pair">
-          <figure><img src="screens/d8-today-v1.png?v=1" width="780" height="1688" alt="Today before: green pill buttons for time and energy, uppercase labels, white step card with a green border." loading="lazy"><figcaption>Before (D7)</figcaption></figure>
-          <figure><img src="screens/d8-today-v2.png?v=1" width="780" height="1688" alt="Today now: gray toggle bars for time and energy, a blue gray step card for low energy with a clock icon and a yellow underlined AI tag." loading="lazy"><figcaption>Now</figcaption></figure>
+          <figure><img src="screens/d8-v1-today.png?v=1" width="780" height="1688" alt="Today before: green pill buttons for time and energy, uppercase labels, white step card with a green border." loading="lazy"><figcaption>Today, before</figcaption></figure>
+          <figure><img src="screens/d8-v2-today.png?v=1" width="780" height="1688" alt="Today now: toggle bars for time and energy, a blue gray step card for low energy, and Done, I'm stuck, Not today at the bottom." loading="lazy"><figcaption>Today, now</figcaption></figure>
+          <figure><img src="screens/d8-v1-plan.png?v=1" width="780" height="1688" alt="Plan before: a '1 of 4 steps done' count and progress bar above the list." loading="lazy"><figcaption>Plan, before (with the count)</figcaption></figure>
+          <figure><img src="screens/d8-v2-plan.png?v=1" width="780" height="1688" alt="Plan now: the list of steps with round checks and no count." loading="lazy"><figcaption>Plan, now</figcaption></figure>
+        </div>
+
+        <h4 class="scr-group">Every screen in v2</h4>
+        <p class="measure">The step text in these is real AI output for the goal "Finish my portfolio website."</p>
+        <div class="gallery">
+          <figure><img src="screens/d8-v2-setup1.png?v=1" width="780" height="1688" alt="Add a goal: goal, where you are with it, and usual time." loading="lazy"><figcaption>1. Add a goal</figcaption></figure>
+          <figure><img src="screens/d8-v2-setup2.png?v=1" width="780" height="1688" alt="Suggested first steps, each with Keep, Edit, Skip." loading="lazy"><figcaption>2. Pick your first steps</figcaption></figure>
+          <figure><img src="screens/d8-v2-setup3.png?v=1" width="780" height="1688" alt="Check-in: once a day at a time you pick, or only when you open the app." loading="lazy"><figcaption>3. Check-in</figcaption></figure>
+          <figure><img src="screens/d8-v2-today.png?v=1" width="780" height="1688" alt="Today with 30 min and low energy picked." loading="lazy"><figcaption>4. Today</figcaption></figure>
+          <figure><img src="screens/d8-v2-stuck.png?v=1" width="780" height="1688" alt="I'm stuck: a note box and a smaller step." loading="lazy"><figcaption>5. I'm stuck</figcaption></figure>
+          <figure><img src="screens/d8-v2-nottoday.png?v=1" width="780" height="1688" alt="Not today: move to tomorrow or pick a day, with an optional reason." loading="lazy"><figcaption>6. Not today</figcaption></figure>
+          <figure><img src="screens/d8-v2-welcome.png?v=1" width="780" height="1688" alt="Welcome back: where you left off, your note, and a 5 minute way back in." loading="lazy"><figcaption>7. Welcome back</figcaption></figure>
+          <figure><img src="screens/d8-v2-plan.png?v=1" width="780" height="1688" alt="Plan: the list of steps with no count." loading="lazy"><figcaption>8. Plan</figcaption></figure>
+          <figure><img src="screens/d8-v2-settings.png?v=1" width="780" height="1688" alt="Settings: check-in time and how the app works." loading="lazy"><figcaption>9. Settings</figcaption></figure>
         </div>
 
         <p class="measure" style="margin-top:28px;"><strong>AI use.</strong> I used Claude Code to make the changes and to run the AI tests, and the app's steps come from the Claude API. I found the time and energy problem myself, read all the test results, and decided what to change.</p>
