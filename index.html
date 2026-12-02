@@ -981,7 +981,7 @@
         <h2>Fixing what came up in testing</h2>
         <p class="doc-sub">Posted Dec 2, 2026</p>
 
-        <p class="lede measure" style="color:var(--ink);">This is the second version of the app. I fixed the six biggest problems from D7, tested it again, and made it look and feel like a real phone app.</p>
+        <p class="lede measure" style="color:var(--ink);">This is the second version of the app. I fixed the six biggest problems from D7, tested it again, and redesigned it to be easier to use, based on the planner app Tiimo.</p>
 
         <div class="stats">
           <div class="stat"><b>6 of 6</b><span>high priority fixes from D7 done</span></div>
@@ -1026,26 +1026,35 @@
         </div>
 
         <h3 id="d8-look">3. New look</h3>
-        <p class="measure">I made the app look more like planner apps a lot of people already use, like Structured and Tiimo. Time and energy are now simple toggle bars, and today's step is one big card that changes color with your energy. AI suggestions have a yellow underline. The buttons at the bottom stay on screen, so you never have to scroll to find Done.</p>
+        <p class="measure">I wanted the app to be as easy to use as Tiimo, a planner app with 4.6 stars from about 22,000 ratings on the App Store. Three things make Tiimo easy. You can see time, every task has its own color and icon, and big tasks are broken into a checklist. So I added those to my app:</p>
+        <ul class="measure">
+          <li>Each step gets a color and an icon based on what it is, like a pencil for writing or a book for reading.</li>
+          <li>If a step has parts, like "15 min: type a rough intro," they show up as a checklist you can tick.</li>
+          <li>Start opens a focus screen with a timer ring that counts down, so you can see how much time is left.</li>
+          <li>The Plan page is a timeline of your steps, each with its icon.</li>
+          <li>The buttons at the bottom always stay on screen, so you never have to scroll to find them.</li>
+        </ul>
+        <p class="measure">I didn't add Tiimo's streaks and trophies. Nothing in this app should make you feel behind, which was a rule from D5.</p>
         <div class="pair">
           <figure><img src="screens/d8-v1-today.png?v=1" width="780" height="1688" alt="Today before: green pill buttons for time and energy, uppercase labels, white step card with a green border." loading="lazy"><figcaption>Today, before</figcaption></figure>
-          <figure><img src="screens/d8-v2-today.png?v=1" width="780" height="1688" alt="Today now: toggle bars for time and energy, a blue gray step card for low energy, and Done, I'm stuck, Not today at the bottom." loading="lazy"><figcaption>Today, now</figcaption></figure>
-          <figure><img src="screens/d8-v1-plan.png?v=1" width="780" height="1688" alt="Plan before: a '1 of 4 steps done' count and progress bar above the list." loading="lazy"><figcaption>Plan, before (with the count)</figcaption></figure>
-          <figure><img src="screens/d8-v2-plan.png?v=1" width="780" height="1688" alt="Plan now: the list of steps with round checks and no count." loading="lazy"><figcaption>Plan, now</figcaption></figure>
+          <figure><img src="screens/d8-v2-today.png?v=2" width="780" height="1688" alt="Today now: a peach card with a pencil icon for a writing step, its three timed parts as a checklist, and a Start button." loading="lazy"><figcaption>Today, now</figcaption></figure>
+          <figure><img src="screens/d8-v1-plan.png?v=1" width="780" height="1688" alt="Plan before: a '1 of 4 steps done' count above a plain list." loading="lazy"><figcaption>Plan, before (with the count)</figcaption></figure>
+          <figure><img src="screens/d8-v2-plan.png?v=2" width="780" height="1688" alt="Plan now: a timeline of colored icon tiles, no count." loading="lazy"><figcaption>Plan, now</figcaption></figure>
         </div>
 
         <h4 class="scr-group">Every screen in v2</h4>
         <p class="measure">The step text in these is real AI output for the goal "Finish my portfolio website."</p>
         <div class="gallery">
-          <figure><img src="screens/d8-v2-setup1.png?v=1" width="780" height="1688" alt="Add a goal: goal, where you are with it, and usual time." loading="lazy"><figcaption>1. Add a goal</figcaption></figure>
-          <figure><img src="screens/d8-v2-setup2.png?v=1" width="780" height="1688" alt="Suggested first steps, each with Keep, Edit, Skip." loading="lazy"><figcaption>2. Pick your first steps</figcaption></figure>
-          <figure><img src="screens/d8-v2-setup3.png?v=1" width="780" height="1688" alt="Check-in: once a day at a time you pick, or only when you open the app." loading="lazy"><figcaption>3. Check-in</figcaption></figure>
-          <figure><img src="screens/d8-v2-today.png?v=1" width="780" height="1688" alt="Today with 30 min and low energy picked." loading="lazy"><figcaption>4. Today</figcaption></figure>
-          <figure><img src="screens/d8-v2-stuck.png?v=1" width="780" height="1688" alt="I'm stuck: a note box and a smaller step." loading="lazy"><figcaption>5. I'm stuck</figcaption></figure>
-          <figure><img src="screens/d8-v2-nottoday.png?v=1" width="780" height="1688" alt="Not today: move to tomorrow or pick a day, with an optional reason." loading="lazy"><figcaption>6. Not today</figcaption></figure>
-          <figure><img src="screens/d8-v2-welcome.png?v=1" width="780" height="1688" alt="Welcome back: where you left off, your note, and a 5 minute way back in." loading="lazy"><figcaption>7. Welcome back</figcaption></figure>
-          <figure><img src="screens/d8-v2-plan.png?v=1" width="780" height="1688" alt="Plan: the list of steps with no count." loading="lazy"><figcaption>8. Plan</figcaption></figure>
-          <figure><img src="screens/d8-v2-settings.png?v=1" width="780" height="1688" alt="Settings: check-in time and how the app works." loading="lazy"><figcaption>9. Settings</figcaption></figure>
+          <figure><img src="screens/d8-v2-setup1.png?v=2" width="780" height="1688" alt="Add a goal: goal, where you are with it, and usual time." loading="lazy"><figcaption>1. Add a goal</figcaption></figure>
+          <figure><img src="screens/d8-v2-setup2.png?v=2" width="780" height="1688" alt="Suggested first steps with icons, each with Keep, Edit, Skip." loading="lazy"><figcaption>2. Pick your first steps</figcaption></figure>
+          <figure><img src="screens/d8-v2-setup3.png?v=2" width="780" height="1688" alt="Check-in: once a day at a time you pick, or only when you open the app." loading="lazy"><figcaption>3. Check-in</figcaption></figure>
+          <figure><img src="screens/d8-v2-today.png?v=2" width="780" height="1688" alt="Today with 1 hr and okay energy picked, showing the step's checklist." loading="lazy"><figcaption>4. Today</figcaption></figure>
+          <figure><img src="screens/d8-v2-focus.png?v=1" width="780" height="1688" alt="Focus: a timer ring at 31:59 of 50 min, the step, and its checklist with the first part ticked." loading="lazy"><figcaption>5. Focus (after Start)</figcaption></figure>
+          <figure><img src="screens/d8-v2-stuck.png?v=2" width="780" height="1688" alt="I'm stuck: a note box and a smaller step." loading="lazy"><figcaption>6. I'm stuck</figcaption></figure>
+          <figure><img src="screens/d8-v2-nottoday.png?v=2" width="780" height="1688" alt="Not today: move to tomorrow or pick a day, with an optional reason." loading="lazy"><figcaption>7. Not today</figcaption></figure>
+          <figure><img src="screens/d8-v2-welcome.png?v=2" width="780" height="1688" alt="Welcome back: where you left off, your note, and a 5 minute way back in." loading="lazy"><figcaption>8. Welcome back</figcaption></figure>
+          <figure><img src="screens/d8-v2-plan.png?v=2" width="780" height="1688" alt="Plan: a timeline of the steps with icons." loading="lazy"><figcaption>9. Plan</figcaption></figure>
+          <figure><img src="screens/d8-v2-settings.png?v=2" width="780" height="1688" alt="Settings: check-in time and how the app works." loading="lazy"><figcaption>10. Settings</figcaption></figure>
         </div>
 
         <p class="measure" style="margin-top:28px;"><strong>AI use.</strong> I used Claude Code to make the changes and to run the AI tests, and the app's steps come from the Claude API. I found the time and energy problem myself, read all the test results, and decided what to change.</p>
